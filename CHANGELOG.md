@@ -7,6 +7,13 @@ fork release, so see upstream for earlier history.
 
 ## [Unreleased]
 
+## [0.10.3] - 2026-12-11
+
+### Fixed
+
+- Moving to the top, middle or bottom of the results, or sending them all to the quickfix or location list, no longer
+  errors when the key is pressed before the picker's first search has started.
+
 ## [0.10.2] - 2026-11-05
 
 ### Fixed

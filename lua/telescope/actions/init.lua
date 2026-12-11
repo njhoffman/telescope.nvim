@@ -110,6 +110,9 @@ end
 ---@param prompt_bufnr number: The prompt bufnr
 actions.move_to_top = function(prompt_bufnr)
   local current_picker = action_state.get_current_picker(prompt_bufnr)
+  if not current_picker.manager then
+    return
+  end
   current_picker:set_selection(
     p_scroller.top(current_picker.sorting_strategy, current_picker.max_results, current_picker.manager:num_results())
   )
@@ -119,6 +122,9 @@ end
 ---@param prompt_bufnr number: The prompt bufnr
 actions.move_to_middle = function(prompt_bufnr)
   local current_picker = action_state.get_current_picker(prompt_bufnr)
+  if not current_picker.manager then
+    return
+  end
   current_picker:set_selection(
     p_scroller.middle(current_picker.sorting_strategy, current_picker.max_results, current_picker.manager:num_results())
   )
@@ -128,6 +134,9 @@ end
 ---@param prompt_bufnr number: The prompt bufnr
 actions.move_to_bottom = function(prompt_bufnr)
   local current_picker = action_state.get_current_picker(prompt_bufnr)
+  if not current_picker.manager then
+    return
+  end
   current_picker:set_selection(
     p_scroller.bottom(current_picker.sorting_strategy, current_picker.max_results, current_picker.manager:num_results())
   )
@@ -999,6 +1008,9 @@ end
 local send_all_to_qf = function(prompt_bufnr, mode, target)
   local picker = action_state.get_current_picker(prompt_bufnr)
   local manager = picker.manager
+  if not manager then
+    return
+  end
 
   local qf_entries = {}
   for entry in manager:iter() do
